@@ -2,7 +2,7 @@ import * as baileys from '@whiskeysockets/baileys';
 import { installSoundStickerCodec, sendSoundSticker } from 'wa-sound-sticker';
 import pino from 'pino';
 import { mkdir } from 'node:fs/promises';
-const logger = pino({level:'silent'});
+const logger = pino({level:'debug'});
 export class WhatsApp {
   constructor(dir) { this.dir = dir; this.status = 'starting'; this.qr = null; this.sock = null; this.timer = null; this.stopping = false; }
   async start() {
@@ -21,7 +21,10 @@ export class WhatsApp {
       if (connection === 'close') {
         this.qr=null;
         this.sock=null;
-        const code = lastDisconnect?.error?.output?.statusCode;
+        console.error('WhatsApp desconectado:', {
+    code,
+    message: lastDisconnect?.error?.message
+});
         if (code === baileys.DisconnectReason.loggedOut || code === baileys.DisconnectReason.connectionReplaced || code === baileys.DisconnectReason.badSession) {
           this.status='relink_required'; console.log('Sesión cerrada o reemplazada. Revisa dispositivos vinculados.'); return;
         }
