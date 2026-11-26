@@ -1,0 +1,15 @@
+services:
+  stickers:
+    build: .
+    restart: unless-stopped
+    env_file: .env
+    environment:
+      HOST: 0.0.0.0
+      SESSION_DIR: /app/session
+      PORT: 3000
+    ports:
+      - '127.0.0.1:3000:3000'
+    volumes:
+      - whatsapp_session:/app/session
+volumes:
+  whatsapp_session:
