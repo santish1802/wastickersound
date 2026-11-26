@@ -39,12 +39,22 @@ export class WhatsApp {
         const { state, saveCreds } =
             await baileys.useMultiFileAuthState(this.dir);
 
-        const sock = baileys.default({
-            auth: state,
-            logger,
-            markOnlineOnConnect: false,
-            syncFullHistory: false
-        });
+const getVersion =
+    baileys.fetchLatestWaWebVersion ??
+    baileys.fetchLatestBaileysVersion;
+
+const { version, isLatest } = await getVersion();
+
+console.log('Versión WhatsApp Web:', version);
+console.log('Versión actualizada:', isLatest);
+
+const sock = baileys.default({
+    version,
+    auth: state,
+    logger,
+    markOnlineOnConnect: false,
+    syncFullHistory: false
+});
 
         this.sock = sock;
 
